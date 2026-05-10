@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Anneler Günün Kutlu Olsun, Ülkü Anne 💐</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600&display=swap');
+
+  :root {
+    --pink: #f06292;
+    --rose: #e91e63;
+    --soft: #fce4ec;
+    --gold: #ffd54f;
+    --green: #a5d6a7;
+    --white: #fff8fb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 40%, #fce4ec 100%);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* --- Floating petals --- */
+  .petal {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    border-radius: 0 50% 50% 50%;
+    opacity: 0;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: .8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* --- Stars / sparkles --- */
+  .sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkle ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50%       { opacity: 1; transform: scale(1.6); }
+  }
+
+  /* --- Hero card --- */
+  .card {
+    position: relative;
+    z-index: 10;
+    max-width: 420px;
+    margin: 40px auto 30px;
+    background: rgba(255,255,255,.65);
+    backdrop-filter: blur(12px);
+    border-radius: 32px;
+    padding: 36px 28px 32px;
+    box-shadow: 0 8px 40px rgba(233,30,99,.18), 0 2px 12px rgba(0,0,0,.06);
+    border: 1.5px solid rgba(255,255,255,.7);
+    animation: cardIn .9s cubic-bezier(.22,1,.36,1) both;
+    text-align: center;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(50px) scale(.95); }
+    to   { opacity: 1; transform: translateY(0)   scale(1);   }
+  }
+
+  /* --- Bouquet emoji --- */
+  .bouquet {
+    font-size: 72px;
+    display: block;
+    animation: sway 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(233,30,99,.25));
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-6deg) scale(1);   }
+    50%       { transform: rotate( 6deg) scale(1.06); }
+  }
+
+  .name-badge {
+    margin-top: 18px;
+    background: linear-gradient(90deg, var(--rose), #ff80ab);
+    color: #fff;
+    display: inline-block;
+    padding: 6px 22px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    animation: badgePop .6s .5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes badgePop {
+    from { opacity: 0; transform: scale(.6); }
+    to   { opacity: 1; transform: scale(1);  }
+  }
+
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    color: var(--rose);
+    line-height: 1.2;
+    margin: 14px 0 10px;
+    text-shadow: 0 2px 8px rgba(233,30,99,.15);
+    animation: fadeUp .7s .3s both;
+  }
+  .subtitle {
+    font-size: .95rem;
+    color: #ad1457;
+    margin-bottom: 20px;
+    animation: fadeUp .7s .45s both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+
+  .msg {
+    background: linear-gradient(135deg, #fff0f5, #fce4ec);
+    border-radius: 20px;
+    padding: 18px 16px;
+    font-size: .95rem;
+    color: #880e4f;
+    line-height: 1.7;
+    border-left: 4px solid var(--rose);
+    animation: fadeUp .7s .6s both;
+  }
+
+  /* --- Heart burst --- */
+  .hearts-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 22px 0 0;
+    animation: fadeUp .7s .75s both;
+  }
+  .heart {
+    font-size: 26px;
+    animation: heartBeat 1.4s ease-in-out infinite;
+  }
+  .heart:nth-child(2) { animation-delay: .2s; }
+  .heart:nth-child(3) { animation-delay: .4s; }
+  .heart:nth-child(4) { animation-delay: .6s; }
+  .heart:nth-child(5) { animation-delay: .8s; }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1);    }
+    14%       { transform: scale(1.35); }
+    28%       { transform: scale(1);    }
+    42%       { transform: scale(1.2);  }
+    70%       { transform: scale(1);    }
+  }
+
+  /* --- Animated flowers row --- */
+  .flowers {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+    animation: fadeUp .7s .9s both;
+  }
+  .flower {
+    font-size: 28px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .flower:nth-child(1) { animation-delay: 0s;   }
+  .flower:nth-child(2) { animation-delay: .3s;  }
+  .flower:nth-child(3) { animation-delay: .6s;  }
+  .flower:nth-child(4) { animation-delay: .9s;  }
+  .flower:nth-child(5) { animation-delay: 1.2s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0);   }
+    50%       { transform: translateY(-8px);}
+  }
+
+  /* --- Confetti burst button --- */
+  .btn {
+    margin-top: 24px;
+    display: inline-block;
+    background: linear-gradient(135deg, var(--rose), #ff4081);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(233,30,99,.35);
+    transition: transform .15s, box-shadow .15s;
+    animation: fadeUp .7s 1.05s both;
+    letter-spacing: .02em;
+  }
+  .btn:active { transform: scale(.96); box-shadow: 0 2px 8px rgba(233,30,99,.2); }
+
+  /* --- Confetti pieces --- */
+  .conf {
+    position: fixed;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0;
+  }
+
+  /* --- Footer --- */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 16px 30px;
+    font-size: .78rem;
+    color: #c2185b;
+    animation: fadeUp .7s 1.2s both;
+  }
+  footer span { opacity: .6; }
+
+  /* --- Ribbon at top --- */
+  .ribbon {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 18px 16px 0;
+    font-size: .82rem;
+    color: #ad1457;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    animation: fadeUp .5s .1s both;
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon">🌸 10 Mayıs 2026 · Anneler Günü 🌸</div>
+
+<div class="card">
+  <span class="bouquet">💐</span>
+  <div class="name-badge">Sevgili Ülkü Anne</div>
+  <h1>Anneler Günün<br>Kutlu Olsun!</h1>
+  <p class="subtitle">Dünyanın en güzel annesi için ✨</p>
+  <div class="msg">
+    Seni sevmenin kelimelerle anlatmak için çok büyük olduğu günde,
+    yüreğimiz seninle dolu.<br><br>
+    Her şey için, her an için, her fedakârlık için<br>
+    <strong>sonsuz teşekkürler, canım annem.</strong> 🌹
+  </div>
+  <div class="hearts-row">
+    <span class="heart">❤️</span>
+    <span class="heart">🧡</span>
+    <span class="heart">💛</span>
+    <span class="heart">💚</span>
+    <span class="heart">💜</span>
+  </div>
+  <div class="flowers">
+    <span class="flower">🌷</span>
+    <span class="flower">🌸</span>
+    <span class="flower">🌺</span>
+    <span class="flower">🌼</span>
+    <span class="flower">🌻</span>
+  </div>
+  <button class="btn" onclick="burst()">🎉 Kutla!</button>
+</div>
+
+<footer>
+  <span>Seninle her gün özel, anne 💖</span>
+</footer>
+
+<script>
+  /* ---- Falling petals ---- */
+  const colors = ['#f06292','#e91e63','#ff80ab','#f8bbd0','#ce93d8','#fff176'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left:${Math.random()*100}vw;
+      background:${colors[i%colors.length]};
+      width:${8+Math.random()*10}px;
+      height:${8+Math.random()*10}px;
+      animation-duration:${5+Math.random()*7}s;
+      animation-delay:${Math.random()*8}s;
+    `;
+    document.body.appendChild(p);
+  }
+
+  /* ---- Sparkles ---- */
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.cssText = `
+      left:${Math.random()*100}vw;
+      top:${Math.random()*100}vh;
+      animation-duration:${1.5+Math.random()*2}s;
+      animation-delay:${Math.random()*3}s;
+    `;
+    document.body.appendChild(s);
+  }
+
+  /* ---- Confetti burst ---- */
+  function burst() {
+    const shapes = ['❤️','🌸','✨','🌷','💖','⭐','🎀'];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('div');
+      c.className = 'conf';
+      const sx = window.innerWidth / 2;
+      const sy = window.innerHeight / 2;
+      c.style.left = sx + 'px';
+      c.style.top  = sy + 'px';
+      c.style.fontSize = (12 + Math.random()*14) + 'px';
+      c.style.background = 'transparent';
+      c.textContent = shapes[Math.floor(Math.random()*shapes.length)];
+      document.body.appendChild(c);
+
+      const angle = Math.random() * 2 * Math.PI;
+      const dist  = 80 + Math.random() * 200;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+      const dur = 700 + Math.random() * 600;
+
+      c.animate([
+        { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' },
+        { opacity: 0, transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0)` }
+      ], { duration: dur, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' })
+        .onfinish = () => c.remove();
+    }
+  }
+
+  /* Auto-burst on load after 1.5s */
+  setTimeout(burst, 1500);
+</script>
+</body>
+</html>
